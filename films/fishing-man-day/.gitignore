@@ -1,0 +1,9 @@
+stills/
+__pycache__/
+score.wav
+out/*_silent.mp4
+out/seg_*.mp4
+out/workprint_v1.mp4
+out/*.log
+*.log
+out/picture_*_silent.mp4
