@@ -9,7 +9,7 @@ Live: https://paletindoprd.semestateknologiutama.com
 - `public/` — situs statis (docroot hosting)
   - `*.dc.html` — 11 layar + komponen menu (`Sidebar.dc.html`)
   - `support.js` — runtime mini yang menjalankan format `.dc.html` (template `{{ }}`, `<sc-for>`, `<sc-if>`, `<dc-import>`, state)
-  - `index.html` — mengarahkan ke `Main.dc.html`
+  - `index.html` — mengarahkan ke `Dashboard.dc.html` (salinan `Main.dc.html`, nama file kanvas)
 
 ## Modul
 1. Pemasukan biaya raw material & data supplier
