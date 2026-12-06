@@ -1,0 +1,4 @@
+stills/
+__pycache__/
+score.wav
+out/workprint_*.mp4
