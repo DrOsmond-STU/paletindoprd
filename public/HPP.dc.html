@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HPP Produk</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F4FB6}a:hover{color:#163C8C}
+input,select{font:inherit;color:#1B2330}
+@media (max-width:760px){.sb-nav{display:none!important}.sb-open .sb-nav{display:flex!important}.sb-toggle{display:inline-flex!important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F4F6F9; font-family: Inter, system-ui, sans-serif; color: #1B2330">
+  <div style="flex: 1 1 248px; background: #12233F; min-width: 0">
+    <dc-import name="Sidebar" active="hpp" hint-size="100%,900px"></dc-import>
+  </div>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 24px clamp(16px, 3vw, 40px) 48px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+      <header>
+        <div style="font-size: 13px; color: #5B6576">Produksi · Modul 5</div>
+        <h1 style="margin: 4px 0 0; font-size: 26px; font-weight: 700">HPP Produk</h1>
+        <p style="margin: 4px 0 0; font-size: 14px; color: #5B6576">Estimasi nilai barang yang dihasilkan dari pemakaian bahan baku, lalu bandingkan dengan HPP aktual.</p>
+      </header>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <section style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600">Kalkulator Estimasi HPP</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <label style="flex: 2 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Produk
+              <select style="height: 44px; padding: 0 10px; border: 1px solid #D3DAE4; border-radius: 8px; background: #FFFFFF"><option>FG-001 · Palet Plastik 130×110×15 Cm</option><option>FG-002 · Palet Plastik 120×120×16 + Steel Reinforced</option><option>FG-004 · Container Lipat Solid 60×40×32 Cm</option></select>
+            </label>
+            <label style="flex: 1 1 120px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Jumlah rencana (pcs)
+              <input type="number" min="1" value="{{qty}}" onChange="{{setQty}}" style="height: 44px; padding: 0 10px; border: 1px solid #D3DAE4; border-radius: 8px; box-sizing: border-box; text-align: right">
+            </label>
+          </div>
+          <div style="overflow-x: auto; border: 1px solid #EEF1F5; border-radius: 8px">
+            <table style="width: 100%; min-width: 460px; border-collapse: collapse; font-size: 13px">
+              <thead><tr style="text-align: left; color: #5B6576; background: #F7F9FB"><th style="padding: 10px; font-weight: 600">Komponen (BOM / pcs)</th><th style="padding: 10px; font-weight: 600; text-align: right">Biaya / pcs</th><th style="padding: 10px; font-weight: 600; text-align: right">Total</th></tr></thead>
+              <tbody>
+                <sc-for list="{{bom}}" as="b" hint-placeholder-count="6">
+                  <tr style="border-top: 1px solid #EEF1F5">
+                    <td style="padding: 9px 10px">{{b.name}}<br><span style="color: #5B6576">{{b.use}}</span></td>
+                    <td style="padding: 9px 10px; text-align: right; white-space: nowrap">{{b.unit}}</td>
+                    <td style="padding: 9px 10px; text-align: right; white-space: nowrap">{{b.total}}</td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <div style="flex: 1 1 160px; background: #F2F6FD; border-radius: 10px; padding: 14px"><div style="font-size: 13px; color: #445064">Estimasi HPP / pcs</div><div style="font-size: 22px; font-weight: 700; margin-top: 4px">Rp 320.000</div></div>
+            <div style="flex: 1 1 160px; background: #F2F6FD; border-radius: 10px; padding: 14px"><div style="font-size: 13px; color: #445064">Estimasi nilai barang jadi</div><div style="font-size: 22px; font-weight: 700; margin-top: 4px">{{grand}}</div></div>
+          </div>
+        </section>
+
+        <section style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center">
+            <h2 style="margin: 0; font-size: 16px; font-weight: 600">HPP Aktual · WO-2612-003</h2>
+            <a href="Produksi.dc.html" style="font-size: 13px; font-weight: 500">Buka order produksi</a>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <div style="flex: 1 1 140px"><div style="font-size: 13px; color: #5B6576">Total biaya</div><div style="font-size: 20px; font-weight: 700">Rp 96.874.500</div></div>
+            <div style="flex: 1 1 100px"><div style="font-size: 13px; color: #5B6576">Output baik</div><div style="font-size: 20px; font-weight: 700">290 pcs</div></div>
+            <div style="flex: 1 1 140px"><div style="font-size: 13px; color: #5B6576">HPP aktual / pcs</div><div style="font-size: 20px; font-weight: 700; color: #1F4FB6">Rp 334.050</div></div>
+          </div>
+          <div role="img" aria-label="Komposisi biaya: bahan baku 80,9 persen, tenaga kerja 4,7 persen, overhead 14,4 persen" style="display: flex; height: 16px; border-radius: 999px; overflow: hidden; gap: 2px">
+            <div style="width: 80.9%; background: #1F4FB6"></div><div style="width: 4.7%; background: #6F93D8"></div><div style="width: 14.4%; background: #B9CCEE"></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+            <div style="display: flex; align-items: center; gap: 10px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #1F4FB6"></span><span style="flex: 1">Bahan baku · 80,9%</span><span>Rp 78.396.000</span></div>
+            <div style="display: flex; align-items: center; gap: 10px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #6F93D8"></span><span style="flex: 1">Tenaga kerja langsung · 4,7%</span><span>Rp 4.500.000</span></div>
+            <div style="display: flex; align-items: center; gap: 10px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #B9CCEE"></span><span style="flex: 1">Overhead pabrik · 14,4%</span><span>Rp 13.978.500</span></div>
+          </div>
+          <div style="background: #FDF1EF; border: 1px solid #F4C9C3; border-radius: 10px; padding: 14px; font-size: 13px; display: flex; flex-direction: column; gap: 6px">
+            <b style="color: #B42318">+Rp 14.050 / pcs (+4,4%) di atas estimasi Rp 320.000</b>
+            <span>• Reject 10 pcs (3,3%) membebani unit baik: <b>+Rp 11.135</b></span>
+            <span>• Pemakaian bahan di atas BOM (Rp 874.500): <b>+Rp 2.915</b></span>
+          </div>
+        </section>
+      </div>
+
+      <section style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Riwayat HPP per Order Produksi</h2>
+        <div style="overflow-x: auto">
+          <table style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 13px">
+            <thead><tr style="text-align: left; color: #5B6576; background: #F7F9FB"><th style="padding: 10px; font-weight: 600">Order</th><th style="padding: 10px; font-weight: 600">Produk</th><th style="padding: 10px; font-weight: 600; text-align: right">Output Baik</th><th style="padding: 10px; font-weight: 600; text-align: right">Total Biaya</th><th style="padding: 10px; font-weight: 600; text-align: right">Estimasi / pcs</th><th style="padding: 10px; font-weight: 600; text-align: right">HPP Aktual / pcs</th></tr></thead>
+            <tbody>
+              <sc-for list="{{hist}}" as="h" hint-placeholder-count="4">
+                <tr style="border-top: 1px solid #EEF1F5">
+                  <td style="padding: 10px; white-space: nowrap; color: #1F4FB6; font-weight: 600">{{h.wo}}</td>
+                  <td style="padding: 10px">{{h.product}}</td>
+                  <td style="padding: 10px; text-align: right; white-space: nowrap">{{h.out}}</td>
+                  <td style="padding: 10px; text-align: right; white-space: nowrap">{{h.total}}</td>
+                  <td style="padding: 10px; text-align: right; white-space: nowrap; color: #5B6576">{{h.est}}</td>
+                  <td style="padding: 10px; text-align: right; white-space: nowrap; font-weight: 700">{{h.hpp}}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { qty: 300 }; }
+  renderVals() {
+    const q = Math.max(0, this.state.qty || 0);
+    const rp = (n) => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+    const bom = [
+      ['Biji Plastik PPBC Virgin', '10,15 kg × Rp 21.500', 218225],
+      ['Masterbatch Biru (2%)', '0,21 kg × Rp 58.000', 12180],
+      ['Karet Antislip Palet', '8 pcs × Rp 3.500', 28000],
+      ['Subtotal bahan baku', 'berat produk 10,36 kg', 258405],
+      ['Tenaga kerja langsung', 'tarif standar mesin injeksi', 15000],
+      ['Overhead pabrik', 'listrik, penyusutan mold & mesin', 46595]
+    ].map(([name, use, u]) => ({ name, use, unit: rp(u), total: rp(u * q) }));
+    const hist = [
+      ['WO-2612-003', 'Palet Plastik 130×110×15 Cm', '290 pcs', 'Rp 96.874.500', 'Rp 320.000', 'Rp 334.050'],
+      ['WO-2612-001', 'Palet Plastik 120×120×16 + Steel Reinforced', '120 pcs', 'Rp 61.440.000', 'Rp 505.000', 'Rp 512.000'],
+      ['WO-2611-014', 'Palet Plastik 130×110×15 Cm', '360 pcs', 'Rp 117.540.000', 'Rp 320.000', 'Rp 326.500'],
+      ['WO-2611-011', 'Container Lipat Solid 60×40×32 Cm', '800 pcs', 'Rp 65.840.000', 'Rp 81.500', 'Rp 82.300']
+    ].map(([wo, product, out, total, est, hpp]) => ({ wo, product, out, total, est, hpp }));
+    return { qty: q, setQty: (e) => this.setState({ qty: parseInt(e.target.value, 10) || 0 }), bom, grand: rp(320000 * q), hist };
+  }
+}
+</script>
+</body>
+</html>

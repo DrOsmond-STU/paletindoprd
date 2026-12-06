@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Produksi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F4FB6}a:hover{color:#163C8C}
+@media (max-width:760px){.sb-nav{display:none!important}.sb-open .sb-nav{display:flex!important}.sb-toggle{display:inline-flex!important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F4F6F9; font-family: Inter, system-ui, sans-serif; color: #1B2330">
+  <div style="flex: 1 1 248px; background: #12233F; min-width: 0">
+    <dc-import name="Sidebar" active="main" hint-size="100%,900px"></dc-import>
+  </div>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 24px clamp(16px, 3vw, 40px) 48px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+      <header style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between">
+        <div>
+          <div style="font-size: 13px; color: #5B6576">Ringkasan</div>
+          <h1 style="margin: 4px 0 0; font-size: 26px; font-weight: 700">Dashboard Produksi</h1>
+          <p style="margin: 4px 0 0; font-size: 14px; color: #5B6576">Periode Desember 2026 · Pabrik &amp; Gudang Tangerang</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5B6576">Periode
+            <select style="height: 44px; padding: 0 12px; border: 1px solid #D3DAE4; border-radius: 8px; background: #FFFFFF; font: inherit; color: #1B2330"><option>Desember 2026</option><option>November 2026</option></select>
+          </label>
+          <a href="Produksi.dc.html" style="height: 44px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; border-radius: 8px; background: #1F4FB6; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600">+ Order Produksi</a>
+        </div>
+      </header>
+
+      <section aria-label="Indikator utama" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+        <a href="StokRM.dc.html" style="text-decoration: none; color: inherit; background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; color: #5B6576">Nilai Stok Raw Material</span>
+          <span style="font-size: 24px; font-weight: 700">Rp 97.140.000</span>
+          <span style="font-size: 12px; color: #9A5B00">10 item · 2 menipis · 1 habis</span>
+        </a>
+        <a href="StokFG.dc.html" style="text-decoration: none; color: inherit; background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; color: #5B6576">Nilai Stok Finish Good</span>
+          <span style="font-size: 24px; font-weight: 700">Rp 530.573.600</span>
+          <span style="font-size: 12px; color: #5B6576">9 item · palet, container, lunch box</span>
+        </a>
+        <a href="Produksi.dc.html" style="text-decoration: none; color: inherit; background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; color: #5B6576">Order Produksi Aktif</span>
+          <span style="font-size: 24px; font-weight: 700">3 WO</span>
+          <span style="font-size: 12px; color: #5B6576">8.700 unit dalam proses</span>
+        </a>
+        <a href="HPP.dc.html" style="text-decoration: none; color: inherit; background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; color: #5B6576">HPP Palet Plastik 130×110×15</span>
+          <span style="font-size: 24px; font-weight: 700">Rp 334.050 <span style="font-size: 13px; font-weight: 500; color: #5B6576">/pcs</span></span>
+          <span style="font-size: 12px; color: #B42318">+4,4% di atas estimasi (WO-2612-003)</span>
+        </a>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Alur Persediaan &amp; Produksi</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch">
+          <sc-for list="{{flow}}" as="f" hint-placeholder-count="6">
+            <div style="display: flex; align-items: center; gap: 8px; flex: 1 1 150px">
+              <a href="{{f.href}}" style="flex: 1; text-decoration: none; color: #1B2330; background: #F4F6F9; border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 4px; min-height: 44px">
+                <span style="font-size: 11px; font-weight: 700; color: #1F4FB6">{{f.num}}</span>
+                <span style="font-size: 13px; font-weight: 600">{{f.label}}</span>
+              </a>
+              <sc-if value="{{f.arrow}}" hint-placeholder-val="{{ true }}">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A94A6" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: #5B6576; align-items: center">
+          <span>Berlaku untuk semua stok:</span>
+          <a href="Assembling.dc.html" style="padding: 6px 10px; border-radius: 999px; background: #EAF0FB; text-decoration: none; font-weight: 500">8 · Assembling</a>
+          <a href="Disassembling.dc.html" style="padding: 6px 10px; border-radius: 999px; background: #EAF0FB; text-decoration: none; font-weight: 500">9 · Disassembling</a>
+          <a href="Koreksi.dc.html" style="padding: 6px 10px; border-radius: 999px; background: #EAF0FB; text-decoration: none; font-weight: 500">7 · Koreksi Persediaan</a>
+          <a href="KartuStok.dc.html" style="padding: 6px 10px; border-radius: 999px; background: #EAF0FB; text-decoration: none; font-weight: 500">10 · Kartu Persediaan</a>
+        </div>
+      </section>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <section style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600">Perlu Tindakan</h2>
+          <sc-for list="{{alerts}}" as="a" hint-placeholder-count="5">
+            <a href="{{a.href}}" style="display: flex; gap: 12px; align-items: flex-start; text-decoration: none; color: #1B2330; padding: 10px; border-radius: 8px; border: 1px solid #EEF1F5">
+              <span style="flex: none; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: {{a.bg}}; color: {{a.fg}}">{{a.tag}}</span>
+              <span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px">
+                <span style="font-weight: 600">{{a.title}}</span>
+                <span style="color: #5B6576">{{a.desc}}</span>
+              </span>
+            </a>
+          </sc-for>
+        </section>
+
+        <section style="flex: 2 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+            <h2 style="margin: 0; font-size: 16px; font-weight: 600">Order Produksi Berjalan</h2>
+            <a href="Produksi.dc.html" style="font-size: 13px; font-weight: 500">Lihat semua</a>
+          </div>
+          <sc-for list="{{wos}}" as="w" hint-placeholder-count="3">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-top: 1px solid #EEF1F5">
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px">
+                <span><b>{{w.no}}</b> · {{w.product}}</span>
+                <span style="color: #5B6576">{{w.qty}} · Tahap: <b style="color: #1B2330">{{w.stage}}</b></span>
+              </div>
+              <div role="img" aria-label="Progres {{w.pct}}" style="height: 8px; border-radius: 999px; background: #E9EDF3; overflow: hidden">
+                <div style="height: 100%; width: {{w.pct}}; background: #1F4FB6; border-radius: 999px"></div>
+              </div>
+            </div>
+          </sc-for>
+        </section>
+      </div>
+
+      <section style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600">Mutasi Persediaan Terbaru</h2>
+          <a href="KartuStok.dc.html" style="font-size: 13px; font-weight: 500">Buka kartu persediaan</a>
+        </div>
+        <div style="overflow-x: auto">
+          <table style="width: 100%; min-width: 720px; border-collapse: collapse; font-size: 13px">
+            <thead>
+              <tr style="text-align: left; color: #5B6576; background: #F7F9FB">
+                <th style="padding: 10px; font-weight: 600">Tanggal</th><th style="padding: 10px; font-weight: 600">No. Referensi</th><th style="padding: 10px; font-weight: 600">Jenis</th><th style="padding: 10px; font-weight: 600">Item</th><th style="padding: 10px; font-weight: 600; text-align: right">Qty</th><th style="padding: 10px; font-weight: 600; text-align: right">Nilai</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{moves}}" as="m" hint-placeholder-count="6">
+                <tr style="border-top: 1px solid #EEF1F5">
+                  <td style="padding: 10px; white-space: nowrap">{{m.date}}</td>
+                  <td style="padding: 10px; white-space: nowrap; color: #1F4FB6; font-weight: 500">{{m.ref}}</td>
+                  <td style="padding: 10px">{{m.type}}</td>
+                  <td style="padding: 10px">{{m.item}}</td>
+                  <td style="padding: 10px; text-align: right; white-space: nowrap; font-weight: 600; color: {{m.color}}">{{m.qty}}</td>
+                  <td style="padding: 10px; text-align: right; white-space: nowrap">{{m.value}}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const flow = [
+      ['1', 'Pembelian & Supplier', 'Pembelian.dc.html'],
+      ['2', 'Stok Raw Material', 'StokRM.dc.html'],
+      ['3', 'Pemakaian Bahan Baku', 'Pemakaian.dc.html'],
+      ['4', 'Proses Produksi', 'Produksi.dc.html'],
+      ['5', 'HPP Produk', 'HPP.dc.html'],
+      ['6', 'Stok Finish Good', 'StokFG.dc.html']
+    ].map(([num, label, href], i, arr) => ({ num, label, href, arrow: i < arr.length - 1 }));
+    const tone = { red: ['#FDECEA', '#B42318'], amber: ['#FFF3D6', '#8A5100'], blue: ['#EAF0FB', '#1F4FB6'] };
+    const alerts = [
+      ['red', 'HABIS', 'Masterbatch Kuning — stok 0 kg', 'Bon pemakaian WO-2612-004 (Lunch Box Kiana) tertahan.', 'Pemakaian.dc.html'],
+      ['amber', 'MENIPIS', 'Biji Plastik PPBC Virgin — 892 kg', 'Di bawah minimum 1.500 kg. PB-2612-0006 sudah dibuat.', 'StokRM.dc.html'],
+      ['amber', 'MENIPIS', 'Karet Antislip Palet — 2.140 pcs', 'Di bawah minimum 2.400 pcs.', 'StokRM.dc.html'],
+      ['blue', 'APPROVAL', 'Koreksi KP-2612-0003 menunggu persetujuan', 'Opname gudang barang jadi · selisih −Rp 164.600.', 'Koreksi.dc.html'],
+      ['blue', 'DRAFT', 'Penerimaan PB-2612-0006 belum diposting', 'PT Mitra Resin Indonesia · Rp 74.271.000', 'Pembelian.dc.html']
+    ].map(([t, tag, title, desc, href]) => ({ tag, title, desc, href, bg: tone[t][0], fg: tone[t][1] }));
+    const wos = [
+      { no: 'WO-2612-003', product: 'Palet Plastik 130×110×15 Cm', qty: '300 pcs', stage: 'QC & Packing', pct: '85%' },
+      { no: 'WO-2612-002', product: 'Container Lipat Solid 60×40×32 Cm', qty: '400 pcs', stage: 'Injection Molding', pct: '55%' },
+      { no: 'WO-2612-004', product: 'Body Lunch Box Kiana 5 Sekat', qty: '8.000 pcs', stage: 'Mixing', pct: '10%' }
+    ];
+    const IN = '#1E7A46', OUT = '#B42318';
+    const moves = [
+      ['06 Des 2026', 'KP-2612-0002', 'Koreksi', 'Biji Plastik PPBC Virgin', '−12 kg', 'Rp 258.000', OUT],
+      ['06 Des 2026', 'AS-2612-0001', 'Assembling', 'Lunch Box Kiana 5 Sekat (Set)', '+3.000 set', 'Rp 22.800.000', IN],
+      ['05 Des 2026', 'BPB-2612-0011', 'Pemakaian', 'Biji Plastik PPBC Virgin', '−3.096 kg', 'Rp 66.564.000', OUT],
+      ['05 Des 2026', 'DS-2612-0001', 'Disassembling', 'Regrind PPBC (hasil giling)', '+186 kg', 'Rp 1.116.000', IN],
+      ['04 Des 2026', 'PB-2612-0005', 'Pembelian', 'Masterbatch Biru', '+150 kg', 'Rp 8.700.000', IN],
+      ['03 Des 2026', 'PB-2612-0003', 'Pembelian', 'Biji Plastik PPBC Virgin', '+2.000 kg', 'Rp 44.000.000', IN]
+    ].map(([date, ref, type, item, qty, value, color]) => ({ date, ref, type, item, qty, value, color }));
+    return { flow, alerts, wos, moves };
+  }
+}
+</script>
+</body>
+</html>

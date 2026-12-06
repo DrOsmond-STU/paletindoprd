@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartu Persediaan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F4FB6}a:hover{color:#163C8C}
+input,select{font:inherit;color:#1B2330}
+@media (max-width:760px){.sb-nav{display:none!important}.sb-open .sb-nav{display:flex!important}.sb-toggle{display:inline-flex!important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F4F6F9; font-family: Inter, system-ui, sans-serif; color: #1B2330">
+  <div style="flex: 1 1 248px; background: #12233F; min-width: 0">
+    <dc-import name="Sidebar" active="kartu" hint-size="100%,900px"></dc-import>
+  </div>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 24px clamp(16px, 3vw, 40px) 48px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+      <header style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between">
+        <div>
+          <div style="font-size: 13px; color: #5B6576">Kontrol Persediaan · Modul 10</div>
+          <h1 style="margin: 4px 0 0; font-size: 26px; font-weight: 700">Kartu Persediaan</h1>
+          <p style="margin: 4px 0 0; font-size: 14px; color: #5B6576">Riwayat mutasi masuk, keluar dan saldo per item · metode rata-rata tertimbang</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <button style="min-height: 44px; padding: 0 14px; border: 1px solid #D3DAE4; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Cetak</button>
+          <button style="min-height: 44px; padding: 0 14px; border: 1px solid #D3DAE4; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Ekspor Excel</button>
+        </div>
+      </header>
+
+      <section style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Item<select style="height: 44px; padding: 0 10px; border: 1px solid #D3DAE4; border-radius: 8px; background: #FFFFFF"><option>RM-001 · Biji Plastik PP Block Copolymer (PPBC) Virgin</option><option>RM-002 · Biji Plastik PP Homopolymer Virgin</option><option>FG-001 · Palet Plastik 130×110×15 Cm</option></select></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Gudang<select style="height: 44px; padding: 0 10px; border: 1px solid #D3DAE4; border-radius: 8px; background: #FFFFFF"><option>Gudang Bahan Baku · Tangerang</option><option>Semua gudang</option></select></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Dari tanggal<input type="date" value="2026-12-01" style="height: 44px; padding: 0 10px; border: 1px solid #D3DAE4; border-radius: 8px; box-sizing: border-box"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Sampai tanggal<input type="date" value="2026-12-06" style="height: 44px; padding: 0 10px; border: 1px solid #D3DAE4; border-radius: 8px; box-sizing: border-box"></label>
+      </section>
+
+      <section aria-label="Ringkasan mutasi" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+        <div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #5B6576">Saldo awal</span><span style="font-size: 20px; font-weight: 700">3.050 kg</span><span style="font-size: 13px; color: #5B6576">Rp 64.050.000</span></div>
+        <div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #1E7A46">Total masuk</span><span style="font-size: 20px; font-weight: 700">+2.000 kg</span><span style="font-size: 13px; color: #5B6576">Rp 44.000.000</span></div>
+        <div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #B42318">Total keluar</span><span style="font-size: 20px; font-weight: 700">−4.158 kg</span><span style="font-size: 13px; color: #5B6576">Rp 88.872.000</span></div>
+        <div style="background: #F2F6FD; border: 1px solid #DCE5F5; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #1F4FB6">Saldo akhir</span><span style="font-size: 20px; font-weight: 700">892 kg</span><span style="font-size: 13px; color: #445064">Rp 19.178.000 · @ Rp 21.500</span></div>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">RM-001 · Biji Plastik PP Block Copolymer (PPBC) Virgin <span style="font-weight: 400; color: #5B6576">(satuan: kg)</span></h2>
+        <div style="overflow-x: auto; border: 1px solid #EEF1F5; border-radius: 8px">
+          <table style="width: 100%; min-width: 1060px; border-collapse: collapse; font-size: 13px">
+            <thead>
+              <tr style="color: #5B6576; background: #F7F9FB">
+                <th rowspan="2" style="padding: 10px; font-weight: 600; text-align: left; vertical-align: bottom">Tanggal</th>
+                <th rowspan="2" style="padding: 10px; font-weight: 600; text-align: left; vertical-align: bottom">No. Referensi</th>
+                <th rowspan="2" style="padding: 10px; font-weight: 600; text-align: left; vertical-align: bottom">Keterangan</th>
+                <th colspan="3" style="padding: 8px 10px; font-weight: 700; color: #1E7A46; border-left: 1px solid #E3E8EF">Masuk</th>
+                <th colspan="3" style="padding: 8px 10px; font-weight: 700; color: #B42318; border-left: 1px solid #E3E8EF">Keluar</th>
+                <th colspan="3" style="padding: 8px 10px; font-weight: 700; color: #1F4FB6; border-left: 1px solid #E3E8EF">Saldo</th>
+              </tr>
+              <tr style="color: #5B6576; background: #F7F9FB; text-align: right">
+                <th style="padding: 8px 10px; font-weight: 600; border-left: 1px solid #E3E8EF">Qty</th><th style="padding: 8px 10px; font-weight: 600">Harga</th><th style="padding: 8px 10px; font-weight: 600">Nilai</th>
+                <th style="padding: 8px 10px; font-weight: 600; border-left: 1px solid #E3E8EF">Qty</th><th style="padding: 8px 10px; font-weight: 600">Harga</th><th style="padding: 8px 10px; font-weight: 600">Nilai</th>
+                <th style="padding: 8px 10px; font-weight: 600; border-left: 1px solid #E3E8EF">Qty</th><th style="padding: 8px 10px; font-weight: 600">Harga Rata²</th><th style="padding: 8px 10px; font-weight: 600">Nilai</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+                <tr style="border-top: 1px solid #EEF1F5; text-align: right">
+                  <td style="padding: 10px; text-align: left; white-space: nowrap">{{r.date}}</td>
+                  <td style="padding: 10px; text-align: left; white-space: nowrap; color: #1F4FB6; font-weight: 500">{{r.ref}}</td>
+                  <td style="padding: 10px; text-align: left">{{r.desc}}</td>
+                  <td style="padding: 10px; white-space: nowrap; border-left: 1px solid #EEF1F5; color: #1E7A46; font-weight: 600">{{r.iq}}</td>
+                  <td style="padding: 10px; white-space: nowrap">{{r.ip}}</td>
+                  <td style="padding: 10px; white-space: nowrap">{{r.iv}}</td>
+                  <td style="padding: 10px; white-space: nowrap; border-left: 1px solid #EEF1F5; color: #B42318; font-weight: 600">{{r.oq}}</td>
+                  <td style="padding: 10px; white-space: nowrap">{{r.op}}</td>
+                  <td style="padding: 10px; white-space: nowrap">{{r.ov}}</td>
+                  <td style="padding: 10px; white-space: nowrap; border-left: 1px solid #EEF1F5; font-weight: 700">{{r.sq}}</td>
+                  <td style="padding: 10px; white-space: nowrap">{{r.sp}}</td>
+                  <td style="padding: 10px; white-space: nowrap; font-weight: 600">{{r.sv}}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+            <tfoot>
+              <tr style="border-top: 2px solid #E3E8EF; font-weight: 700; text-align: right">
+                <td colspan="3" style="padding: 12px 10px; text-align: left">Total periode</td>
+                <td style="padding: 12px 10px; border-left: 1px solid #EEF1F5">2.000</td><td></td><td style="padding: 12px 10px; white-space: nowrap">Rp 44.000.000</td>
+                <td style="padding: 12px 10px; border-left: 1px solid #EEF1F5">4.158</td><td></td><td style="padding: 12px 10px; white-space: nowrap">Rp 88.872.000</td>
+                <td style="padding: 12px 10px; border-left: 1px solid #EEF1F5">892</td><td style="padding: 12px 10px; white-space: nowrap">Rp 21.500</td><td style="padding: 12px 10px; white-space: nowrap">Rp 19.178.000</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p style="margin: 0; font-size: 12px; color: #5B6576">Penerimaan PB-2612-0006 (2.000 kg PPBC) masih draft dan belum tercatat di kartu ini sampai diposting.</p>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rows = [
+      ['01 Des 2026', '—', 'Saldo awal', '', '', '', '', '', '', '3.050', 'Rp 21.000', 'Rp 64.050.000'],
+      ['02 Des 2026', 'BPB-2612-0008', 'Pemakaian · WO-2612-002 Container Lipat', '', '', '', '1.050', 'Rp 21.000', 'Rp 22.050.000', '2.000', 'Rp 21.000', 'Rp 42.000.000'],
+      ['03 Des 2026', 'PB-2612-0003', 'Pembelian · PT Mitra Resin Indonesia', '2.000', 'Rp 22.000', 'Rp 44.000.000', '', '', '', '4.000', 'Rp 21.500', 'Rp 86.000.000'],
+      ['05 Des 2026', 'BPB-2612-0011', 'Pemakaian · WO-2612-003 Palet 130×110×15', '', '', '', '3.096', 'Rp 21.500', 'Rp 66.564.000', '904', 'Rp 21.500', 'Rp 19.436.000'],
+      ['06 Des 2026', 'KP-2612-0002', 'Koreksi stock opname (selisih timbang)', '', '', '', '12', 'Rp 21.500', 'Rp 258.000', '892', 'Rp 21.500', 'Rp 19.178.000']
+    ].map(([date, ref, desc, iq, ip, iv, oq, op, ov, sq, sp, sv]) => ({ date, ref, desc, iq, ip, iv, oq, op, ov, sq, sp, sv }));
+    return { rows };
+  }
+}
+</script>
+</body>
+</html>

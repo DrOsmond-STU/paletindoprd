@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koreksi Persediaan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F4FB6}a:hover{color:#163C8C}
+input,select,textarea{font:inherit;color:#1B2330}
+@media (max-width:760px){.sb-nav{display:none!important}.sb-open .sb-nav{display:flex!important}.sb-toggle{display:inline-flex!important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F4F6F9; font-family: Inter, system-ui, sans-serif; color: #1B2330">
+  <div style="flex: 1 1 248px; background: #12233F; min-width: 0">
+    <dc-import name="Sidebar" active="koreksi" hint-size="100%,900px"></dc-import>
+  </div>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 24px clamp(16px, 3vw, 40px) 48px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+      <header style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between">
+        <div>
+          <div style="font-size: 13px; color: #5B6576">Kontrol Persediaan · Modul 7</div>
+          <h1 style="margin: 4px 0 0; font-size: 26px; font-weight: 700">Koreksi Persediaan</h1>
+          <p style="margin: 4px 0 0; font-size: 14px; color: #5B6576">Sesuaikan stok sistem dengan hasil hitung fisik (stock opname), barang rusak atau salah input.</p>
+        </div>
+        <button style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #1F4FB6; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">+ Koreksi Baru</button>
+      </header>
+
+      <section style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: flex-start">
+          <div>
+            <h2 style="margin: 0; font-size: 18px; font-weight: 700">KP-2612-0003 · Stock Opname Gudang Barang Jadi</h2>
+            <p style="margin: 4px 0 0; font-size: 13px; color: #5B6576">06 Des 2026 · dihitung oleh Tim Gudang · isi kolom Stok Fisik, selisih dihitung otomatis</p>
+          </div>
+          <span style="padding: 4px 12px; border-radius: 999px; background: #FFF3D6; color: #8A5100; font-size: 12px; font-weight: 600">Menunggu persetujuan</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Jenis koreksi<select style="height: 44px; padding: 0 10px; border: 1px solid #D3DAE4; border-radius: 8px; background: #FFFFFF"><option>Stock opname</option><option>Barang rusak</option><option>Salah input</option><option>Barang hilang</option></select></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Gudang<select style="height: 44px; padding: 0 10px; border: 1px solid #D3DAE4; border-radius: 8px; background: #FFFFFF"><option>Gudang Barang Jadi · Tangerang</option><option>Gudang Bahan Baku · Tangerang</option></select></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Tanggal<input type="date" value="2026-12-06" style="height: 44px; padding: 0 10px; border: 1px solid #D3DAE4; border-radius: 8px; box-sizing: border-box"></label>
+        </div>
+
+        <div style="overflow-x: auto; border: 1px solid #EEF1F5; border-radius: 8px">
+          <table style="width: 100%; min-width: 860px; border-collapse: collapse; font-size: 13px">
+            <thead><tr style="text-align: left; color: #5B6576; background: #F7F9FB"><th style="padding: 10px; font-weight: 600">Item</th><th style="padding: 10px; font-weight: 600; text-align: right">Stok Sistem</th><th style="padding: 10px; font-weight: 600; text-align: right">Stok Fisik</th><th style="padding: 10px; font-weight: 600; text-align: right">Selisih</th><th style="padding: 10px; font-weight: 600; text-align: right">HPP</th><th style="padding: 10px; font-weight: 600; text-align: right">Nilai Selisih</th><th style="padding: 10px; font-weight: 600">Alasan</th></tr></thead>
+            <tbody>
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+                <tr style="border-top: 1px solid #EEF1F5">
+                  <td style="padding: 10px"><b>{{r.code}}</b><br><span style="color: #5B6576">{{r.name}}</span></td>
+                  <td style="padding: 10px; text-align: right; white-space: nowrap">{{r.sys}}</td>
+                  <td style="padding: 6px 10px; text-align: right"><label><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Stok fisik {{r.name}}</span><input type="number" value="{{r.phys}}" onChange="{{r.set}}" style="width: 96px; height: 40px; padding: 0 8px; border: 1px solid #D3DAE4; border-radius: 8px; box-sizing: border-box; text-align: right"></label></td>
+                  <td style="padding: 10px; text-align: right; white-space: nowrap; font-weight: 700; color: {{r.color}}">{{r.diff}}</td>
+                  <td style="padding: 10px; text-align: right; white-space: nowrap">{{r.hpp}}</td>
+                  <td style="padding: 10px; text-align: right; white-space: nowrap; font-weight: 600; color: {{r.color}}">{{r.val}}</td>
+                  <td style="padding: 10px; color: #445064">{{r.reason}}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+            <tfoot><tr style="border-top: 2px solid #E3E8EF; font-weight: 700"><td colspan="5" style="padding: 12px 10px">Selisih nilai bersih</td><td style="padding: 12px 10px; text-align: right; white-space: nowrap; color: {{totColor}}">{{total}}</td><td></td></tr></tfoot>
+          </table>
+        </div>
+
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Catatan untuk penyetuju<textarea rows="2" style="padding: 10px; border: 1px solid #D3DAE4; border-radius: 8px; resize: vertical">2 pcs Container Lipat 60×40×32 (biru) tidak ditemukan di area C-04 setelah hitung ulang.</textarea></label>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center">
+          <span style="font-size: 13px; color: #5B6576">Setelah disetujui, selisih diposting ke kartu persediaan &amp; jurnal selisih persediaan.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button style="min-height: 44px; padding: 0 16px; border: 1px solid #E7B3AC; border-radius: 8px; background: #FFFFFF; color: #B42318; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Tolak</button>
+            <button style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #1F4FB6; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Setujui &amp; Posting</button>
+          </div>
+        </div>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Riwayat Koreksi</h2>
+        <div style="overflow-x: auto">
+          <table style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 13px">
+            <thead><tr style="text-align: left; color: #5B6576; background: #F7F9FB"><th style="padding: 10px; font-weight: 600">No.</th><th style="padding: 10px; font-weight: 600">Tanggal</th><th style="padding: 10px; font-weight: 600">Gudang</th><th style="padding: 10px; font-weight: 600">Jenis</th><th style="padding: 10px; font-weight: 600">Rincian</th><th style="padding: 10px; font-weight: 600; text-align: right">Nilai Selisih</th><th style="padding: 10px; font-weight: 600">Status</th></tr></thead>
+            <tbody>
+              <sc-for list="{{hist}}" as="h" hint-placeholder-count="3">
+                <tr style="border-top: 1px solid #EEF1F5">
+                  <td style="padding: 10px; white-space: nowrap; color: #1F4FB6; font-weight: 600">{{h.no}}</td>
+                  <td style="padding: 10px; white-space: nowrap">{{h.date}}</td>
+                  <td style="padding: 10px">{{h.wh}}</td>
+                  <td style="padding: 10px">{{h.type}}</td>
+                  <td style="padding: 10px; color: #445064">{{h.detail}}</td>
+                  <td style="padding: 10px; text-align: right; white-space: nowrap; color: #B42318; font-weight: 600">{{h.val}}</td>
+                  <td style="padding: 10px"><span style="padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: {{h.bg}}; color: {{h.fg}}">{{h.status}}</span></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1050}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { phys: { 'FG-001': 420, 'FG-004': 1150, 'FG-005': 8000 } }; }
+  renderVals() {
+    const fmt = (n) => Math.abs(n).toLocaleString('id-ID');
+    const rp = (n) => (n < 0 ? '−' : n > 0 ? '+' : '') + 'Rp ' + fmt(n);
+    const items = [
+      ['FG-001', 'Palet Plastik 130×110×15 Cm (Biru)', 420, 331200, 'Sesuai'],
+      ['FG-004', 'Container Lipat Solid 60×40×32 Cm', 1152, 82300, 'Tidak ditemukan'],
+      ['FG-005', 'Mini Palet Interlock 30×30×3 Cm', 8000, 6800, 'Sesuai']
+    ];
+    let total = 0;
+    const rows = items.map(([code, name, sys, hpp, reason]) => {
+      const phys = this.state.phys[code];
+      const d = phys - sys;
+      total += d * hpp;
+      return { code, name, sys: fmt(sys), phys, hpp: 'Rp ' + fmt(hpp),
+        diff: (d > 0 ? '+' : d < 0 ? '−' : '') + fmt(d), val: rp(d * hpp),
+        color: d < 0 ? '#B42318' : d > 0 ? '#1E7A46' : '#1B2330', reason: d === 0 ? 'Sesuai' : reason,
+        set: (e) => this.setState({ phys: { ...this.state.phys, [code]: parseInt(e.target.value, 10) || 0 } }) };
+    });
+    const st = { 'Menunggu persetujuan': ['#FFF3D6', '#8A5100'], Diposting: ['#E6F4EC', '#1E7A46'] };
+    const hist = [
+      ['KP-2612-0003', '06 Des 2026', 'Barang Jadi', 'Stock opname', 'Container Lipat 60×40×32 −2 pcs', '−Rp 164.600', 'Menunggu persetujuan'],
+      ['KP-2612-0002', '06 Des 2026', 'Bahan Baku', 'Stock opname', 'PPBC Virgin −12 kg (selisih timbang) · Karet antislip −40 pcs', '−Rp 398.000', 'Diposting'],
+      ['KP-2612-0001', '01 Des 2026', 'Bahan Baku', 'Barang rusak', 'Kardus packing −25 pcs (basah)', '−Rp 237.500', 'Diposting']
+    ].map(([no, date, wh, type, detail, val, status]) => ({ no, date, wh, type, detail, val, status, bg: st[status][0], fg: st[status][1] }));
+    return { rows, hist, total: rp(total), totColor: total < 0 ? '#B42318' : total > 0 ? '#1E7A46' : '#1B2330' };
+  }
+}
+</script>
+</body>
+</html>

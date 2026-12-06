@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar Stok Raw Material</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F4FB6}a:hover{color:#163C8C}
+input,select{font:inherit;color:#1B2330}
+@media (max-width:760px){.sb-nav{display:none!important}.sb-open .sb-nav{display:flex!important}.sb-toggle{display:inline-flex!important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F4F6F9; font-family: Inter, system-ui, sans-serif; color: #1B2330">
+  <div style="flex: 1 1 248px; background: #12233F; min-width: 0">
+    <dc-import name="Sidebar" active="stokrm" hint-size="100%,900px"></dc-import>
+  </div>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 24px clamp(16px, 3vw, 40px) 48px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+      <header style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between">
+        <div>
+          <div style="font-size: 13px; color: #5B6576">Bahan Baku · Modul 2</div>
+          <h1 style="margin: 4px 0 0; font-size: 26px; font-weight: 700">Daftar Stok Raw Material</h1>
+          <p style="margin: 4px 0 0; font-size: 14px; color: #5B6576">Gudang Bahan Baku Tangerang · posisi 06 Des 2026 · metode rata-rata tertimbang</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <button style="min-height: 44px; padding: 0 14px; border: 1px solid #D3DAE4; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Ekspor Excel</button>
+          <a href="Pembelian.dc.html" style="min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 8px; background: #1F4FB6; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600">+ Penerimaan Bahan</a>
+        </div>
+      </header>
+
+      <section aria-label="Ringkasan stok" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+        <div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #5B6576">Total nilai stok</span><span style="font-size: 22px; font-weight: 700">Rp 97.140.000</span></div>
+        <div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #5B6576">Item aktif</span><span style="font-size: 22px; font-weight: 700">10 item</span></div>
+        <div style="background: #FFF8E8; border: 1px solid #F3DFAE; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #8A5100">Di bawah minimum</span><span style="font-size: 22px; font-weight: 700; color: #8A5100">2 item</span></div>
+        <div style="background: #FDF1EF; border: 1px solid #F4C9C3; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #B42318">Stok habis</span><span style="font-size: 22px; font-weight: 700; color: #B42318">1 item</span></div>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+          <div role="group" aria-label="Filter status" style="display: flex; flex-wrap: wrap; gap: 6px">
+            <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+              <button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{c.label}}</button>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <label style="display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Cari bahan</span><input placeholder="Cari kode / nama bahan…" style="height: 44px; width: 240px; max-width: 100%; padding: 0 12px; border: 1px solid #D3DAE4; border-radius: 8px; box-sizing: border-box"></label>
+            <label style="display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Kategori</span><select style="height: 44px; padding: 0 10px; border: 1px solid #D3DAE4; border-radius: 8px; background: #FFFFFF"><option>Semua kategori</option><option>Biji plastik</option><option>Pewarna</option><option>Komponen</option><option>Packing</option></select></label>
+          </div>
+        </div>
+
+        <div style="overflow-x: auto">
+          <table style="width: 100%; min-width: 900px; border-collapse: collapse; font-size: 13px">
+            <thead>
+              <tr style="text-align: left; color: #5B6576; background: #F7F9FB">
+                <th style="padding: 10px; font-weight: 600">Kode</th><th style="padding: 10px; font-weight: 600">Nama Bahan</th><th style="padding: 10px; font-weight: 600">Kategori</th><th style="padding: 10px; font-weight: 600; text-align: right">Stok</th><th style="padding: 10px; font-weight: 600; text-align: right">Minimum</th><th style="padding: 10px; font-weight: 600; text-align: right">Harga Rata-rata</th><th style="padding: 10px; font-weight: 600; text-align: right">Nilai Stok</th><th style="padding: 10px; font-weight: 600">Status</th><th style="padding: 10px; font-weight: 600"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Aksi</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+                <tr style="border-top: 1px solid #EEF1F5">
+                  <td style="padding: 10px; white-space: nowrap; color: #5B6576">{{r.code}}</td>
+                  <td style="padding: 10px; font-weight: 600">{{r.name}}</td>
+                  <td style="padding: 10px">{{r.cat}}</td>
+                  <td style="padding: 10px; text-align: right; white-space: nowrap; font-weight: 600">{{r.qty}}</td>
+                  <td style="padding: 10px; text-align: right; white-space: nowrap; color: #5B6576">{{r.min}}</td>
+                  <td style="padding: 10px; text-align: right; white-space: nowrap">{{r.price}}</td>
+                  <td style="padding: 10px; text-align: right; white-space: nowrap">{{r.value}}</td>
+                  <td style="padding: 10px"><span style="padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: {{r.bg}}; color: {{r.fg}}">{{r.status}}</span></td>
+                  <td style="padding: 10px; white-space: nowrap"><a href="KartuStok.dc.html" style="font-weight: 500">Kartu stok</a></td>
+                </tr>
+              </sc-for>
+            </tbody>
+            <tfoot>
+              <tr style="border-top: 2px solid #E3E8EF; font-weight: 700">
+                <td colspan="6" style="padding: 12px 10px">Total nilai persediaan bahan baku</td>
+                <td style="padding: 12px 10px; text-align: right; white-space: nowrap">Rp 97.140.000</td>
+                <td colspan="2"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p style="margin: 0; font-size: 12px; color: #5B6576">Regrind dan item bertanda (Reuse) berasal dari Disassembling palet retur / giling reject, dicatat terpisah dengan harga pokok alokasi.</p>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":950}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { filter: 'Semua' }; }
+  renderVals() {
+    const tone = { Aman: ['#E6F4EC', '#1E7A46'], Menipis: ['#FFF3D6', '#8A5100'], Habis: ['#FDECEA', '#B42318'] };
+    const all = [
+      ['RM-001', 'Biji Plastik PP Block Copolymer (PPBC) Virgin', 'Biji plastik', '892 kg', '1.500', 'Rp 21.500', 'Rp 19.178.000', 'Menipis'],
+      ['RM-002', 'Biji Plastik PP Homopolymer Virgin (Food Grade)', 'Biji plastik', '1.640 kg', '800', 'Rp 22.800', 'Rp 37.392.000', 'Aman'],
+      ['RM-003', 'Biji Plastik PP Random Copolymer (Transparan)', 'Biji plastik', '520 kg', '300', 'Rp 24.500', 'Rp 12.740.000', 'Aman'],
+      ['RM-009', 'Regrind PPBC (hasil giling)', 'Biji plastik', '186 kg', '—', 'Rp 6.000', 'Rp 1.116.000', 'Aman'],
+      ['RM-004', 'Masterbatch Biru', 'Pewarna', '118 kg', '50', 'Rp 58.000', 'Rp 6.844.000', 'Aman'],
+      ['RM-005', 'Masterbatch Kuning', 'Pewarna', '0 kg', '30', 'Rp 61.000', 'Rp 0', 'Habis'],
+      ['RM-006', 'Pipa Besi Steel Reinforced 120 cm', 'Komponen', '96 btg', '60', 'Rp 85.000', 'Rp 8.160.000', 'Aman'],
+      ['RM-006R', 'Pipa Besi Steel Reinforced 120 cm (Reuse)', 'Komponen', '30 btg', '—', 'Rp 42.500', 'Rp 1.275.000', 'Aman'],
+      ['RM-007', 'Karet Antislip Palet', 'Komponen', '2.140 pcs', '2.400', 'Rp 3.500', 'Rp 7.490.000', 'Menipis'],
+      ['RM-008', 'Kardus Packing Lunch Box (isi 50)', 'Packing', '310 pcs', '100', 'Rp 9.500', 'Rp 2.945.000', 'Aman']
+    ].map(([code, name, cat, qty, min, price, value, status]) => ({ code, name, cat, qty, min, price, value, status, bg: tone[status][0], fg: tone[status][1] }));
+    const f = this.state.filter;
+    const rows = f === 'Semua' ? all : all.filter((r) => r.status === f);
+    const chips = ['Semua', 'Aman', 'Menipis', 'Habis'].map((k) => {
+      const n = k === 'Semua' ? all.length : all.filter((r) => r.status === k).length;
+      const on = k === f;
+      return { label: k + ' (' + n + ')', pressed: on ? 'true' : 'false', pick: () => this.setState({ filter: k }),
+        bg: on ? '#1F4FB6' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1B2330', border: on ? '#1F4FB6' : '#D3DAE4' };
+    });
+    return { rows, chips };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proses Produksi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F4FB6}a:hover{color:#163C8C}
+input,select{font:inherit;color:#1B2330}
+@media (max-width:760px){.sb-nav{display:none!important}.sb-open .sb-nav{display:flex!important}.sb-toggle{display:inline-flex!important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F4F6F9; font-family: Inter, system-ui, sans-serif; color: #1B2330">
+  <div style="flex: 1 1 248px; background: #12233F; min-width: 0">
+    <dc-import name="Sidebar" active="produksi" hint-size="100%,900px"></dc-import>
+  </div>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 24px clamp(16px, 3vw, 40px) 48px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+      <header style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between">
+        <div>
+          <div style="font-size: 13px; color: #5B6576">Produksi · Modul 4</div>
+          <h1 style="margin: 4px 0 0; font-size: 26px; font-weight: 700">Proses Produksi</h1>
+          <p style="margin: 4px 0 0; font-size: 14px; color: #5B6576">Pantau order produksi (WO) dari rencana hingga masuk gudang barang jadi.</p>
+        </div>
+        <button style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #1F4FB6; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">+ Order Produksi Baru</button>
+      </header>
+
+      <section aria-label="Papan tahapan produksi" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+        <sc-for list="{{cols}}" as="c" hint-placeholder-count="6">
+          <div style="background: #EBEFF4; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; min-height: 120px">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 2px 4px">
+              <span style="font-size: 13px; font-weight: 700">{{c.name}}</span>
+              <span style="font-size: 12px; font-weight: 600; color: #445064; background: #FFFFFF; border-radius: 999px; padding: 1px 8px">{{c.count}}</span>
+            </div>
+            <sc-for list="{{c.cards}}" as="w" hint-placeholder-count="1">
+              <div style="background: #FFFFFF; border: 1px solid {{w.border}}; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 12px">
+                <span style="font-weight: 700; font-size: 13px; color: #1F4FB6">{{w.no}}</span>
+                <span style="font-weight: 600">{{w.product}}</span>
+                <span style="color: #5B6576">{{w.qty}} · {{w.date}}</span>
+                <div role="img" aria-label="Progres {{w.pct}}" style="height: 6px; border-radius: 999px; background: #E9EDF3; overflow: hidden"><div style="height: 100%; width: {{w.pct}}; background: #1F4FB6"></div></div>
+              </div>
+            </sc-for>
+            <sc-if value="{{c.empty}}" hint-placeholder-val="{{ false }}">
+              <span style="font-size: 12px; color: #5B6576; padding: 4px">Tidak ada order</span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: flex-start">
+          <div>
+            <h2 style="margin: 0; font-size: 18px; font-weight: 700">WO-2612-003 · Palet Plastik 130×110×15 Cm (Biru)</h2>
+            <p style="margin: 4px 0 0; font-size: 13px; color: #5B6576">Target 300 pcs · PPBC Food Contact · 10,36 kg/unit · 8 karet antislip · mulai 04 Des 2026 · target selesai 08 Des 2026</p>
+          </div>
+          <span style="padding: 4px 12px; border-radius: 999px; background: #EAF0FB; color: #1F4FB6; font-size: 12px; font-weight: 600">Tahap: QC &amp; Packing</span>
+        </div>
+
+        <ol aria-label="Tahapan" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px">
+          <sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
+            <li style="display: flex; flex-direction: column; gap: 6px; font-size: 12px">
+              <div style="height: 6px; border-radius: 999px; background: {{s.bar}}"></div>
+              <span style="font-weight: 600; color: {{s.fg}}">{{s.label}}</span>
+              <span style="color: #5B6576">{{s.note}}</span>
+            </li>
+          </sc-for>
+        </ol>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+          <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+            <h3 style="margin: 0; font-size: 14px; font-weight: 600">Catat Hasil Produksi</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px">
+              <label style="flex: 1 1 130px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Hasil baik (pcs)<input value="290" style="height: 44px; padding: 0 10px; border: 1px solid #D3DAE4; border-radius: 8px; box-sizing: border-box; text-align: right"></label>
+              <label style="flex: 1 1 130px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Reject (pcs)<input value="10" style="height: 44px; padding: 0 10px; border: 1px solid #D3DAE4; border-radius: 8px; box-sizing: border-box; text-align: right"></label>
+            </div>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Alasan reject<select style="height: 44px; padding: 0 10px; border: 1px solid #D3DAE4; border-radius: 8px; background: #FFFFFF"><option>Short shot / tidak penuh</option><option>Warpage (melengkung)</option><option>Flow mark / warna belang</option></select></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Gudang tujuan<select style="height: 44px; padding: 0 10px; border: 1px solid #D3DAE4; border-radius: 8px; background: #FFFFFF"><option>Gudang Barang Jadi · Tangerang</option></select></label>
+            <p style="margin: 0; font-size: 12px; color: #5B6576">Unit reject dikirim ke mesin giling → menjadi Regrind PPBC (lihat Disassembling).</p>
+          </div>
+          <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+            <h3 style="margin: 0; font-size: 14px; font-weight: 600">Biaya Terkumpul</h3>
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEF1F5"><span><b>Bahan baku</b><br><span style="color: #5B6576">dari BPB-2612-0011</span></span><span style="white-space: nowrap">Rp 78.396.000</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEF1F5"><span><b>Tenaga kerja langsung</b><br><span style="color: #5B6576">operator mesin injeksi 3 shift</span></span><span style="white-space: nowrap">Rp 4.500.000</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEF1F5"><span><b>Overhead pabrik</b><br><span style="color: #5B6576">listrik mesin injeksi, penyusutan mold, maintenance</span></span><span style="white-space: nowrap">Rp 13.978.500</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 700"><span>Total biaya produksi</span><span style="white-space: nowrap">Rp 96.874.500</span></div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end">
+          <a href="HPP.dc.html" style="min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 8px; border: 1px solid #D3DAE4; text-decoration: none; font-size: 14px; font-weight: 600">Hitung HPP</a>
+          <a href="StokFG.dc.html" style="min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 8px; background: #1F4FB6; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600">Selesaikan &amp; Kirim ke Gudang FG</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const wo = (no, product, qty, date, pct, hl) => ({ no, product, qty, date, pct, border: hl ? '#1F4FB6' : '#E3E8EF' });
+    const raw = [
+      ['Rencana', [wo('WO-2612-005', 'Mini Palet Interlock 30×30×3 Cm', '5.000 lbr', 'mulai 09 Des', '0%')]],
+      ['Mixing', [wo('WO-2612-004', 'Body Lunch Box Kiana 5 Sekat', '8.000 pcs', 'mulai 06 Des', '10%')]],
+      ['Injection Molding', [wo('WO-2612-002', 'Container Lipat Solid 60×40×32 Cm', '400 pcs', 'mulai 02 Des', '55%')]],
+      ['Finishing', []],
+      ['QC & Packing', [wo('WO-2612-003', 'Palet Plastik 130×110×15 Cm', '300 pcs', 'mulai 04 Des', '85%', true)]],
+      ['Selesai', [wo('WO-2612-001', 'Palet Plastik 120×120×16 + Steel Reinforced', '120 pcs', 'selesai 03 Des', '100%')]]
+    ];
+    const cols = raw.map(([name, cards]) => ({ name, cards, count: String(cards.length), empty: cards.length === 0 }));
+    const steps = [
+      ['Rencana', 'BOM & jadwal mesin', 'done'], ['Mixing', 'PPBC + masterbatch 2%', 'done'], ['Injection Molding', '04–05 Des · mold palet 130×110', 'done'],
+      ['Finishing', 'trimming & pasang karet', 'done'], ['QC & Packing', 'sedang berjalan', 'now'], ['Masuk Gudang FG', 'menunggu', 'todo']
+    ].map(([label, note, s]) => ({ label, note, bar: s === 'todo' ? '#E3E8EF' : (s === 'now' ? '#7FA0DD' : '#1F4FB6'), fg: s === 'todo' ? '#5B6576' : '#1B2330' }));
+    return { cols, steps };
+  }
+}
+</script>
+</body>
+</html>
